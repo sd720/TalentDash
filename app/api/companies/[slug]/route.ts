@@ -50,7 +50,7 @@ export async function GET(
       created_at: company.created_at,
       updated_at: company.updated_at,
     },
-    salaries: salaries.map(r => ({
+    salaries: salaries.map((r: any) => ({
       id: r.id,
       company_id: r.company_id,
       company_name: r.company.name,

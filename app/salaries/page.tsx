@@ -57,7 +57,7 @@ async function getSalaries(params: SalaryFilters): Promise<{
   ]);
 
   return {
-    salaries: records.map(r => ({
+    salaries: records.map((r: any) => ({
       id: r.id,
       company_id: r.company_id,
       company_name: r.company.name,

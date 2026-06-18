@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: 'Company Not Found | TalentDash' };
   }
 
-  const tcValues = company.salaries.map(s => Number(s.total_compensation));
+  const tcValues = company.salaries.map((s: any) => Number(s.total_compensation));
   const medianTC = computeMedian(tcValues);
 
   return generateCompanyPageMetadata(company, medianTC, company.salaries.length);
@@ -59,7 +59,7 @@ export default async function CompanyPage({ params }: PageProps) {
   }
 
   // Compute stats
-  const tcValues = company.salaries.map(s => Number(s.total_compensation));
+  const tcValues = company.salaries.map((s: any) => Number(s.total_compensation));
   const medianTC = computeMedian(tcValues);
   const minTC = tcValues.length > 0 ? Math.min(...tcValues) : 0;
   const maxTC = tcValues.length > 0 ? Math.max(...tcValues) : 0;
@@ -72,7 +72,7 @@ export default async function CompanyPage({ params }: PageProps) {
   }
 
   // Serialize salaries for client components
-  const serializedSalaries = company.salaries.map(r => ({
+  const serializedSalaries = company.salaries.map((r: any) => ({
     id: r.id,
     company_id: r.company_id,
     company_name: r.company.name,

@@ -31,8 +31,8 @@ export default async function CompaniesPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {companies.map(company => {
-          const tcValues = company.salaries.map(s => Number(s.total_compensation));
-          const levels = [...new Set(company.salaries.map(s => s.level as Level))].slice(0, 3);
+          const tcValues = company.salaries.map((s: any) => Number(s.total_compensation));
+          const levels = [...new Set(company.salaries.map((s: any) => s.level as Level))].slice(0, 3);
 
           return (
             <Link

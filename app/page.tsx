@@ -124,7 +124,7 @@ export default async function HomePage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EBEBEB]">
-                {stats.recentSalaries.map(s => (
+                {stats.recentSalaries.map((s: any) => (
                   <tr key={s.id} className="hover:bg-[#F2F2F2] transition-colors">
                     <td className="px-4 py-3 font-semibold text-[#222222]">
                       <Link href={`/companies/${s.company.slug}`} className="hover:text-[#FF5A5F] transition-colors">
