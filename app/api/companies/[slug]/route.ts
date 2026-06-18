@@ -27,7 +27,7 @@ export async function GET(
   });
 
   // Compute true statistical median (not average)
-  const tcValues = salaries.map(s => Number(s.total_compensation));
+  const tcValues = salaries.map((s: any) => Number(s.total_compensation));
   const median_total_compensation = computeMedian(tcValues);
 
   // Level distribution: counts per level

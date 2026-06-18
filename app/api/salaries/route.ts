@@ -73,7 +73,7 @@ export async function GET(req: NextRequest) {
   const totalPages = Math.ceil(total / limit);
 
   const response = NextResponse.json({
-    data: records.map(r => ({
+    data: records.map((r: any) => ({
       id: r.id,
       company_id: r.company_id,
       company_name: r.company.name,
