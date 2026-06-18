@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  --color-coral: #FF5A5F;
+  --color-deep-text: #222222;
+  --color-body: #484848;
+  --color-muted: #717171;
+  --color-surface: #FFFFFF;
+  --color-bg: #F7F7F7;
+  --color-border: #EBEBEB;
+  --color-success: #008A05;
+  --color-warning: #FFB400;
+  --color-error: #D93025;
+  --color-data-blue: #0369A1;
+  --color-hover: #F2F2F2;
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography scale from spec */
+h1 { font-size: 36px; font-weight: 700; line-height: 1.1; color: var(--color-deep-text); }
+h2 { font-size: 28px; font-weight: 700; color: var(--color-deep-text); }
+h3 { font-size: 22px; font-weight: 600; color: var(--color-deep-text); }
+
+/* Salary figures */
+.salary-figure {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-data-blue);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Smooth transitions */
+a { transition: color 0.15s ease; }
+
+/* Table improvements */
+table { border-collapse: collapse; }
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
+
+/* Font mono for numbers */
+.font-mono { font-variant-numeric: tabular-nums; }
+
+/* Badge animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 0.2s ease forwards; }
